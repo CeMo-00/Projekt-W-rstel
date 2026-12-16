@@ -298,7 +298,6 @@ function veranstaltungAnzeigen(veranstaltung) {
             document.createElement("hr"),
             elementErstellen("h4", "", "Veranstaltung bearbeiten")
         );
-
         const bearbeitenFormular = document.createElement("form");
         bearbeitenFormular.action = `/veranstaltungen/${veranstaltung._id}/bearbeiten`;
         bearbeitenFormular.method = "POST";
@@ -598,7 +597,7 @@ function bildPopupOeffnen(element) {
 }
 
 document.querySelectorAll(".speise-name-mit-bild").forEach(element => {
-    element.addEventListener("click", () => bildPopupOeffnen(element));
+        element.addEventListener("click", () => bildPopupOeffnen(element));
 
     element.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
@@ -877,14 +876,28 @@ function bewertungAnzeigen(bewertung) {
             );
             antwortButton.type = "button";
 
+            const schliessenButton = elementErstellen(
+                "button",
+                "btn btn-secondary btn-sm",
+                "Schließen"
+            );
+            schliessenButton.type = "button";
+
             antwortButton.addEventListener("click", () => {
                 antwortFormular.hidden = false;
                 antwortButton.hidden = true;
                 antwortFeld.focus();
             });
 
+            schliessenButton.addEventListener("click", () => {
+                antwortFormular.hidden = true;
+                antwortFeld.value = "";
+                antwortButton.hidden = false;
+            });
+
+            antwortFormular.appendChild(schliessenButton);
             antwortAktionen.appendChild(antwortButton);
-        }
+                    }
 
         antwortFormular.addEventListener("submit", async event => {
             event.preventDefault();

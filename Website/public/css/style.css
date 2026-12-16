@@ -1,4 +1,3 @@
-
 :root {
     --hintergrund: #292929;
     --hintergrund-hell: #353535;
@@ -664,6 +663,10 @@ input[type="reset"]:active {
 .antwort-formular {
     width: 100%;
     max-width: 600px;
+}
+
+.antwort-formular button + button {
+    margin-left: 8px;
 }
 
 .bewertung-loeschen-bereich { display: block; }
